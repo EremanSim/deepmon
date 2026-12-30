@@ -17,239 +17,61 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
   :root {
-    --bg: #040404;
-    --panel: #0d0d0d;
-    --panel2: #141414;
-    --line: #212121;
-    --fg: #f4eee4;
-    --muted: #8f887f;
-    --amber: #e89b42;
-    --amber-soft: rgba(232,155,66,.16);
+    --bg: #040404; --panel: #0d0d0d; --line: #212121;
+    --fg: #f4eee4; --muted: #8f887f; --amber: #e89b42; --amber-soft: rgba(232,155,66,.16);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--fg); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   body {
     min-height: 100vh;
     background: radial-gradient(600px 420px at 50% -80px, rgba(232,155,66,.13), transparent 70%), #040404;
-    display: flex;
-    justify-content: center;
-    padding: 20px 14px 56px;
+    display: flex; justify-content: center; padding: 20px 14px 56px;
   }
   .shell { width: 100%; max-width: 430px; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 28px 80px rgba(0,0,0,.85);
-  }
-  .tabs {
-    display: flex;
-    border-bottom: 1px solid #1a1a1a;
-    background: #0a0a0a;
-  }
-  .tab {
-    flex: 1;
-    background: none;
-    border: none;
-    color: var(--muted);
-    padding: 13px 8px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    position: relative;
-    transition: color .2s;
-  }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 28px 80px rgba(0,0,0,.85); }
+  .tabs { display: flex; border-bottom: 1px solid #1a1a1a; background: #0a0a0a; }
+  .tab { flex: 1; background: none; border: none; color: var(--muted); padding: 13px 8px; font-size: 13px; font-weight: 500; cursor: pointer; position: relative; }
   .tab.active { color: var(--fg); }
-  .tab.active::after {
-    content: "";
-    position: absolute;
-    left: 20%;
-    right: 20%;
-    bottom: 0;
-    height: 2px;
-    background: var(--amber);
-    border-radius: 2px;
-  }
-  .cover-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #000;
-    overflow: hidden;
-  }
+  .tab.active::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 0; height: 2px; background: var(--amber); border-radius: 2px; }
+  .cover-box { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #000; overflow: hidden; }
   .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .badge {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    background: rgba(5,5,5,.76);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,.12);
-    color: var(--amber);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: .12em;
-    padding: 5px 10px;
-    border-radius: 999px;
-  }
-  .share-row {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    display: flex;
-    gap: 6px;
-  }
-  .icon-btn {
-    background: rgba(5,5,5,.76);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,.12);
-    color: var(--fg);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 11px;
-    cursor: pointer;
-    text-decoration: none;
-  }
+  .badge { position: absolute; top: 14px; left: 14px; background: rgba(5,5,5,.76); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); color: var(--amber); font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .12em; padding: 5px 10px; border-radius: 999px; }
+  .share-row { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; }
+  .icon-btn { background: rgba(5,5,5,.76); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); color: var(--fg); border-radius: 999px; padding: 5px 11px; font-size: 11px; cursor: pointer; text-decoration: none; }
   .icon-btn:hover { border-color: var(--amber); color: var(--amber); }
-  .head {
-    padding: 20px 20px 16px;
-    text-align: center;
-    border-bottom: 1px solid #1a1a1a;
-  }
+  .head { padding: 20px 20px 16px; text-align: center; border-bottom: 1px solid #1a1a1a; }
   h1 { font-size: 24px; font-weight: 700; letter-spacing: .02em; }
   .sub { font-size: 15px; color: #cbc3b8; margin-top: 4px; }
-  .meta {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 8px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .player {
-    padding: 16px 18px 18px;
-    background: #0a0a0a;
-    border-bottom: 1px solid #1a1a1a;
-  }
-  .track-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .tbtn {
-    background: #141414;
-    border: 1px solid #242424;
-    border-radius: 12px;
-    padding: 10px 10px;
-    color: var(--muted);
-    text-align: left;
-    cursor: pointer;
-    transition: all .18s;
-  }
+  .meta { font-size: 11px; color: var(--muted); margin-top: 8px; letter-spacing: .08em; text-transform: uppercase; }
+  .player { padding: 16px 18px 18px; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; }
+  .track-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tbtn { background: #141414; border: 1px solid #242424; border-radius: 12px; padding: 10px; color: var(--muted); text-align: left; cursor: pointer; }
   .tbtn strong { display: block; font-size: 13px; color: var(--fg); font-weight: 600; }
   .tbtn span { font-size: 11px; display: block; margin-top: 2px; }
-  .tbtn.active {
-    background: var(--amber-soft);
-    border-color: rgba(232,155,66,.65);
-    color: var(--amber);
-  }
+  .tbtn.active { background: var(--amber-soft); border-color: rgba(232,155,66,.65); color: var(--amber); }
   .tbtn.active strong { color: #fff; }
-  .transport {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .play-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: none;
-    background: var(--amber);
-    color: #080808;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-  }
+  .transport { display: flex; align-items: center; gap: 12px; }
+  .play-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--amber); color: #080808; font-size: 17px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: grid; place-items: center; }
   .bar-wrap { flex: 1; }
-  .range {
-    width: 100%;
-    accent-color: var(--amber);
-    cursor: pointer;
-  }
-  .times {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-family: ui-monospace, monospace;
-    color: var(--muted);
-    margin-top: 4px;
-  }
+  .range { width: 100%; accent-color: var(--amber); cursor: pointer; }
+  .times { display: flex; justify-content: space-between; font-size: 11px; font-family: ui-monospace, monospace; color: var(--muted); margin-top: 4px; }
   .section { display: none; padding: 10px 18px 20px; }
   .section.active { display: block; }
-  .row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 13px 2px;
-    border-bottom: 1px solid #191919;
-  }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px; border-bottom: 1px solid #191919; gap: 10px; }
   .row:last-child { border-bottom: none; }
   .plat { font-size: 14px; font-weight: 500; }
   .plat small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-  .pill {
-    display: inline-block;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    border: 1px solid #2d2d2d;
-    background: #171717;
-    color: var(--fg);
-  }
-  .pill.live {
-    background: var(--amber);
-    border-color: var(--amber);
-    color: #090909;
-    font-weight: 600;
-  }
-  .pill.soon {
-    color: var(--muted);
-    background: #101010;
-    border-color: #1f1f1f;
-    cursor: default;
-  }
+  .pill { display: inline-block; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; text-decoration: none; border: 1px solid #2d2d2d; background: #171717; color: var(--fg); white-space: nowrap; }
+  .pill.live { background: var(--amber); border-color: var(--amber); color: #090909; font-weight: 600; }
+  .pill.soon { color: var(--muted); background: #101010; border-color: #1f1f1f; cursor: default; }
   .bio p { font-size: 14px; line-height: 1.55; color: #d7d0c6; margin: 12px 0; }
   .bio h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--amber); margin-top: 18px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chip { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: #161616; border: 1px solid #252525; color: #d5cec4; }
-  pre.lyrics {
-    font-family: inherit;
-    white-space: pre-wrap;
-    font-size: 13px;
-    line-height: 1.65;
-    color: #d6cfc5;
-    margin-top: 12px;
-  }
-  .credits {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid #1e1e1e;
-    font-size: 12px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
+  pre.lyrics { font-family: inherit; white-space: pre-wrap; font-size: 13px; line-height: 1.65; color: #d6cfc5; margin-top: 12px; }
+  .credits { margin-top: 16px; padding-top: 14px; border-top: 1px solid #1e1e1e; font-size: 12px; line-height: 1.55; color: var(--muted); }
   .credits a { color: var(--amber); text-decoration: none; }
-  .foot {
-    text-align: center;
-    padding: 16px 12px 6px;
-    font-size: 11px;
-    color: #6b645c;
-  }
+  .foot { text-align: center; padding: 16px 12px 6px; font-size: 11px; color: #6b645c; }
 </style>
 </head>
 <body>
@@ -260,7 +82,6 @@
       <button class="tab" onclick="openTab('about', this)">О Deepmon</button>
       <button class="tab" onclick="openTab('lyrics', this)">Текст и права</button>
     </div>
-
     <div class="cover-box">
       <img src="cover.jpg" alt="Deepmon — Come Inside">
       <div class="badge">MON001</div>
@@ -268,23 +89,15 @@
         <button class="icon-btn" id="copyBtn" onclick="copyUrl()">Копировать ссылку</button>
       </div>
     </div>
-
     <div class="head">
       <h1>Deepmon</h1>
       <div class="sub">Come Inside (NJ House Mix)</div>
       <div class="meta">120 BPM · A minor · New Jersey / Chicago Deep House</div>
     </div>
-
     <div class="player">
       <div class="track-switch">
-        <button class="tbtn active" id="t0" onclick="selectTrack(0)">
-          <strong>01. Radio Edit</strong>
-          <span>02:14 · для стриминга</span>
-        </button>
-        <button class="tbtn" id="t1" onclick="selectTrack(1)">
-          <strong>02. Extended Mix</strong>
-          <span>06:14 · клубная версия</span>
-        </button>
+        <button class="tbtn active" id="t0" onclick="selectTrack(0)"><strong>01. Radio Edit</strong><span>02:14 · стриминг</span></button>
+        <button class="tbtn" id="t1" onclick="selectTrack(1)"><strong>02. Extended Mix</strong><span>06:14 · клубная версия</span></button>
       </div>
       <div class="transport">
         <button class="play-btn" id="playBtn" onclick="togglePlay()" aria-label="Play">▶</button>
@@ -295,54 +108,30 @@
       </div>
       <audio id="audio" preload="metadata" src="come-inside-radio-edit.mp3"></audio>
     </div>
-
     <div class="section active" id="tab-release">
-      <div class="row">
-        <div class="plat">Слушать и скачать MP3 (320k)<small>Come Inside — Radio Edit (2:14)</small></div>
-        <a class="pill live" href="come-inside-radio-edit.mp3" download>MP3</a>
-      </div>
-      <div class="row">
-        <div class="plat">Клубная версия MP3 (320k)<small>Come Inside — NJ House Extended Mix (6:14)</small></div>
-        <a class="pill live" href="come-inside-extended-mix.mp3" download>MP3</a>
-      </div>
-      <div class="row">
-        <div class="plat">Яндекс Музыка<small>Готовится к отгрузке через FreshTunes</small></div>
-        <span class="pill soon">Скоро</span>
-      </div>
-      <div class="row">
-        <div class="plat">VK Музыка<small>Готовится к отгрузке через FreshTunes</small></div>
-        <span class="pill soon">Скоро</span>
-      </div>
-      <div class="row">
-        <div class="plat">Звук / КИОН Музыка<small>Готовится к отгрузке через FreshTunes</small></div>
-        <span class="pill soon">Скоро</span>
-      </div>
-      <div class="row">
-        <div class="plat">Spotify / Apple Music / Deezer<small>Готовится к отгрузке через FreshTunes</small></div>
-        <span class="pill soon">Скоро</span>
-      </div>
-      <div class="row">
-        <div class="plat">BandLink<small>band.link/deepmon (после верификации)</small></div>
-        <span class="pill soon">Скоро</span>
-      </div>
+      <div class="row"><div class="plat">BandLink · Релиз MON001<small>band.link/mon001</small></div><a class="pill live" href="https://band.link/mon001" target="_blank" rel="noopener">Открыть</a></div>
+      <div class="row"><div class="plat">YouTube · Extended Mix (6:14)<small>@deepmonmusic</small></div><a class="pill live" href="https://youtu.be/zQOKMwa0AkA" target="_blank" rel="noopener">Слушать</a></div>
+      <div class="row"><div class="plat">YouTube · Radio Edit (2:14)<small>@deepmonmusic</small></div><a class="pill" href="https://youtu.be/uAWWSpd4h6k" target="_blank" rel="noopener">Слушать</a></div>
+      <div class="row"><div class="plat">YouTube · Shorts (32 сек)<small>Пиковый грув</small></div><a class="pill" href="https://www.youtube.com/shorts/is12AUo0Y38" target="_blank" rel="noopener">Смотреть</a></div>
+      <div class="row"><div class="plat">Telegram-канал Deepmon<small>@deepmonmusic</small></div><a class="pill live" href="https://t.me/deepmonmusic" target="_blank" rel="noopener">Перейти</a></div>
+      <div class="row"><div class="plat">SoundCloud<small>soundcloud.com/deepmon</small></div><a class="pill" href="https://soundcloud.com/deepmon" target="_blank" rel="noopener">Открыть</a></div>
+      <div class="row"><div class="plat">Bandcamp (Lossless)<small>deepmon.bandcamp.com</small></div><a class="pill" href="https://deepmon.bandcamp.com" target="_blank" rel="noopener">Открыть</a></div>
+      <div class="row"><div class="plat">PromoDJ<small>promodj.com/deepmon</small></div><a class="pill" href="https://promodj.com/deepmon" target="_blank" rel="noopener">Открыть</a></div>
+      <div class="row"><div class="plat">BandLink · Артист<small>band.link/deepmon</small></div><a class="pill" href="https://band.link/deepmon" target="_blank" rel="noopener">Открыть</a></div>
+      <div class="row"><div class="plat">Яндекс · VK · Звук · Spotify · Apple<small>Релиз 13.01.2027 (FreshTunes #943829)</small></div><span class="pill soon">13.01.2027</span></div>
+      <div class="row"><div class="plat">Скачать MP3 (320k)<small>Radio Edit / Extended Mix</small></div><a class="pill" href="come-inside-extended-mix.mp3" download>MP3</a></div>
     </div>
-
     <div class="section bio" id="tab-about">
       <h3>Звучание</h3>
       <p><strong>Deepmon</strong> — ночной New Jersey и Chicago deep house на живом железе. Тёплый электроорган B3, виниловый свинг 58%, катящийся бас и пространство без лишнего шума.</p>
       <p>Warm late-night deep house &amp; NJ garage crafted on hardware. Gospel organ chords, dusty swing, rolling basslines.</p>
       <h3>Железо и тракт</h3>
       <div class="chips">
-        <span class="chip">Roland SP-404MKII</span>
-        <span class="chip">Roland TR-8S</span>
-        <span class="chip">Korg Volca Sample 2</span>
-        <span class="chip">Roland AIRA J-6</span>
-        <span class="chip">Roland GO:KEYS 3</span>
+        <span class="chip">Roland SP-404MKII</span><span class="chip">Roland TR-8S</span><span class="chip">Korg Volca Sample 2</span><span class="chip">Roland AIRA J-6</span><span class="chip">Roland GO:KEYS 3</span>
       </div>
       <h3>Каталог</h3>
-      <p><strong>MON001</strong> — Come Inside (NJ House Mix) · 30.12.2026 · 120 BPM · A minor.</p>
+      <p><strong>MON001</strong> — Come Inside (NJ House Mix) · Премьера 30.12.2026 · Стриминги 13.01.2027.</p>
     </div>
-
     <div class="section" id="tab-lyrics">
       <pre class="lyrics">Come inside
 Come inside
@@ -366,65 +155,20 @@ Come inside</pre>
       </div>
     </div>
   </div>
-  <div class="foot">Deepmon · MON001 · 2026</div>
+  <div class="foot">Deepmon · MON001 · <a href="https://band.link/deepmon" style="color:#8f887f;text-decoration:none;">band.link/deepmon</a></div>
 </div>
-
 <script>
-const tracks = [
-  { src: "come-inside-radio-edit.mp3", dur: "2:14" },
-  { src: "come-inside-extended-mix.mp3", dur: "6:14" }
-];
-const audio = document.getElementById("audio");
-const playBtn = document.getElementById("playBtn");
-const seek = document.getElementById("seek");
-const cur = document.getElementById("cur");
-const dur = document.getElementById("dur");
-
-function fmt(s) {
-  if (!isFinite(s)) return "0:00";
-  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
-  return m + ":" + (sec < 10 ? "0" : "") + sec;
-}
-function selectTrack(idx) {
-  const wasPlaying = !audio.paused;
-  audio.src = tracks[idx].src;
-  dur.textContent = tracks[idx].dur;
-  cur.textContent = "0:00";
-  seek.value = 0;
-  document.getElementById("t0").classList.toggle("active", idx === 0);
-  document.getElementById("t1").classList.toggle("active", idx === 1);
-  if (wasPlaying) audio.play().catch(()=>{});
-}
-function togglePlay() {
-  if (audio.paused) { audio.play().catch(()=>{}); }
-  else { audio.pause(); }
-}
-function seekTo(v) {
-  if (isFinite(audio.duration)) audio.currentTime = (v / 100) * audio.duration;
-}
-audio.addEventListener("play", () => playBtn.textContent = "❚❚");
-audio.addEventListener("pause", () => playBtn.textContent = "▶");
-audio.addEventListener("ended", () => playBtn.textContent = "▶");
-audio.addEventListener("loadedmetadata", () => { dur.textContent = fmt(audio.duration); });
-audio.addEventListener("timeupdate", () => {
-  cur.textContent = fmt(audio.currentTime);
-  if (isFinite(audio.duration) && audio.duration > 0) {
-    seek.value = (audio.currentTime / audio.duration) * 100;
-  }
-});
-function openTab(id, el) {
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  el.classList.add("active");
-  document.getElementById("tab-" + id).classList.add("active");
-}
-function copyUrl() {
-  const b = document.getElementById("copyBtn");
-  navigator.clipboard.writeText(location.href).then(() => {
-    b.textContent = "Скопировано";
-    setTimeout(() => b.textContent = "Копировать ссылку", 1800);
-  }).catch(() => {});
-}
+const tracks=[{src:"come-inside-radio-edit.mp3",dur:"2:14"},{src:"come-inside-extended-mix.mp3",dur:"6:14"}];
+const audio=document.getElementById("audio"),playBtn=document.getElementById("playBtn"),seek=document.getElementById("seek"),cur=document.getElementById("cur"),dur=document.getElementById("dur");
+function fmt(s){if(!isFinite(s))return"0:00";const m=Math.floor(s/60),sec=Math.floor(s%60);return m+":"+(sec<10?"0":"")+sec;}
+function selectTrack(i){const w=!audio.paused;audio.src=tracks[i].src;dur.textContent=tracks[i].dur;cur.textContent="0:00";seek.value=0;document.getElementById("t0").classList.toggle("active",i===0);document.getElementById("t1").classList.toggle("active",i===1);if(w)audio.play().catch(()=>{});}
+function togglePlay(){audio.paused?audio.play().catch(()=>{}):audio.pause();}
+function seekTo(v){if(isFinite(audio.duration))audio.currentTime=(v/100)*audio.duration;}
+audio.addEventListener("play",()=>playBtn.textContent="❚❚");audio.addEventListener("pause",()=>playBtn.textContent="▶");audio.addEventListener("ended",()=>playBtn.textContent="▶");
+audio.addEventListener("loadedmetadata",()=>{dur.textContent=fmt(audio.duration);});
+audio.addEventListener("timeupdate",()=>{cur.textContent=fmt(audio.currentTime);if(isFinite(audio.duration)&&audio.duration>0)seek.value=(audio.currentTime/audio.duration)*100;});
+function openTab(id,el){document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));el.classList.add("active");document.getElementById("tab-"+id).classList.add("active");}
+function copyUrl(){const b=document.getElementById("copyBtn");navigator.clipboard.writeText(location.href).then(()=>{b.textContent="Скопировано";setTimeout(()=>b.textContent="Копировать ссылку",1800);}).catch(()=>{});}
 </script>
 </body>
 </html>
